@@ -23,6 +23,22 @@ class TumorClassifier:
         """
         This method calculates the weighted score of the tumor by using the measurements and their weights.
         """
+        for category in categories:
+            if category not in tumor_data:
+                raise ValueError(f"Missing tumor measurement: {category}")
+
+            if category not in averages:
+                raise ValueError(f"Missing average: {category}")
+
+            if category not in standarddevs:
+                raise ValueError(f"Missing standard deviation: {category}")
+
+            if category not in self.weights:
+                raise ValueError(f"Missing weight: {category}")
+
+            if standarddevs[category] < 0:
+                raise ValueError(f"Standard deviation cannot be negative.")
+        
         total_score = 0
 
         categories = [
