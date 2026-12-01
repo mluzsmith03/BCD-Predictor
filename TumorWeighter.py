@@ -25,28 +25,32 @@ class TumorWeighter:
             self.weights = {}
             total_weight = 0 #starting value for summing the weights
 
-            for category in categories:
-                self.weights[category] = float(input(f"Enter weight for {category} (0.99 = 99%, ensure they add to 100): "))
+            try for category in categories:
+                weight = float(input(f"Enter weight for {category}: "))
 
-                if self.weights[category] < 0 or self.weights[category] > 1:
-                    print("Weights must be between 0 and 1. Please try again.")
-                    break
+                if weight < 0 or weight > 1:
+                    raise ValueError("Weights must be between 0 and 1.")
 
-                total_weight = total_weight + self.weights[category]
+                weights[category] = weight
+                total_weight += weight
 
-            else:
-                if abs(total_weight - 1.0) > 1e-6:
-                    print("The values do not sum to 100%. Please try again.")
-                    continue
+            except ValueError as error:
+                print(f"Invalid input: {error}")
+                print("Please enter all weights again")
+                continue
 
-                print("The weights are as follows:", self.weights)
-                choice = input("Are these correct? [Y/N]: ")
+            if abs(total_weight - 1.0) > 1e-6:
+                print("The weights must add up to 1. Please try again.")
+                continue
 
-                if choice.upper() == "Y":
-                    return self.weights
-                else:
-                    print("Please input your weights again.")
+            print("Your weights:", weights)
+            choice = input("Are these correct? (Y/N): ").strip().upper()
 
+            if choice == "Y":
+                self.weights = weights
+                return self.weights.copy()
+
+            print("Please enter your weights again.")
 
     def normalize_data(self):
         #we're going to calculate the mean for the malignant and benign values separately
