@@ -14,7 +14,6 @@ class TumorWeighter:
         self.__benign_standarddev = {}
         #get a copy instead in TumorClassifer
 
-    
     def get_weights(self):
         categories = [
             "Radius", "Texture", "Perimeter", "Area", "Smoothness", "Compactness", "Concavity", "Concave Points",
@@ -25,14 +24,15 @@ class TumorWeighter:
             self.weights = {}
             total_weight = 0 #starting value for summing the weights
 
-            try for category in categories:
-                weight = float(input(f"Enter weight for {category}: "))
+            try:
+                for category in categories:
+                    weight = float(input(f"Enter weight for {category}: "))
 
-                if weight < 0 or weight > 1:
-                    raise ValueError("Weights must be between 0 and 1.")
+                    if weight < 0 or weight > 1:
+                        raise ValueError("Weights must be between 0 and 1.")
 
-                weights[category] = weight
-                total_weight += weight
+                    self.weights[category] = weight
+                    total_weight += weight
 
             except ValueError as error:
                 print(f"Invalid input: {error}")
