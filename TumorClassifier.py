@@ -23,6 +23,12 @@ class TumorClassifier:
         """
         This method calculates the weighted score of the tumor by using the measurements and their weights.
         """
+        
+        categories = [
+            "Radius", "Texture", "Perimeter", "Area", "Smoothness", "Compactness", "Concavity",
+            "Concave Points", "Symmetry", "Fractal Dimension"
+        ]
+        
         for category in categories:
             if category not in tumor_data:
                 raise ValueError(f"Missing tumor measurement: {category}")
@@ -41,10 +47,6 @@ class TumorClassifier:
         
         total_score = 0
 
-        categories = [
-            "Radius", "Texture", "Perimeter", "Area", "Smoothness", "Compactness", "Concavity",
-            "Concave Points", "Symmetry", "Fractal Dimension"
-        ]
         # Obtaining the tumor values in order
         tumor_values = []
         for category in categories:
