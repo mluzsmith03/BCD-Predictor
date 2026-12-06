@@ -1,5 +1,5 @@
 import os
-
+import math
 #This is an import file, we're essentially just importing and separating the data
 filename = "wdbc.data"
 
@@ -16,6 +16,14 @@ def generate_data(filename):
                 continue
             #the following data contains the mean for each tumor
             values = line.strip().split(",")
+            if len(values) != 32:
+                raise ValueError("Incorrect number of values in data.")
+            if "" in values:
+                raise ValueError("Missing value in data.")
+
+            if values[1] not in ("M", "B"):
+                raise ValueError("Missing diagnosis."
+                                 )
             id = int(values[0])
             #note that this only returns the mean data
             #all of our calculations will these values only
@@ -32,6 +40,10 @@ def generate_data(filename):
                 "Symmetry": float(values[10]),
                 "Fractal Dimension": float(values[11])
             }
+            for category, value in tumor_data.items():
+                if category != "Diagnosis":
+                    if not math.isfinite(value):
+                        raise ValueError(f"Invalid measurement for {category}.")
             yield id, tumor_data
 
 def import_data(filename):

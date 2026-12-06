@@ -1,3 +1,7 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
 class TumorClassifier:
     """
     This class processes the calculations and data acquired from TumorWeighter and actually applies the weights.
@@ -18,6 +22,20 @@ class TumorClassifier:
         
         self.malignant_std = stats["malignant_standarddev"]
         self.benign_std = stats["benign_standarddev"]
+
+    def __str__(self):
+        weight_strings = [
+            f"{category}: {weight:.1%}"
+            for category, weight in self.weights.items()
+        ]
+
+        return "Tumor Classifier Weights:\n" + "\n".join(weight_strings)
+
+    def __eq__(self, other):
+        if not isinstance(other, TumorClassifier):
+            return NotImplemented
+
+        return self.weights == other.weights
 
     def apply_weights(self, tumor_data, averages, standarddevs):
         """
@@ -70,3 +88,106 @@ class TumorClassifier:
                 total_score += weight * (difference ** 2)
 
         return total_score
+    
+    def classify_tumor(self, tumor_data):
+        benign_score = self.apply_weights(
+            tumor_data,
+            self.benign_average,
+            self.benign_std
+        )
+
+        malignant_score = self.apply_weights(
+            tumor_data,
+            self.malignant_average,
+            self.malignant_std
+        )
+
+        if benign_score < malignant_score:
+            diagnosis = "B"
+        elif malignant_score < benign_score:
+            diagnosis = "M"
+        else:
+            diagnosis = "Undetermined"
+
+        if benign_score + malignant_score == 0:
+            combined_score = 0
+        else:
+            combined_score = (
+                (benign_score - malignant_score)/(benign_score + malignant_score)
+            )
+        return benign_score, malignant_score, combined_score, diagnosis
+
+    def classify_all(self, data):
+        results = []
+
+        for tumor_id, tumor_data in data.items():
+
+            benign_score, malignant_score, combined_score, diagnosis = self.classify_tumor(tumor_data)
+
+            results.append({
+                "Tumor ID": tumor_id,
+                "Actual Diagnosis": tumor_data["Diagnosis"],
+                "Benign Score": benign_score,
+                "Malignant Score": malignant_score,
+                "Combined Score": combined_score,
+                "Predicted Diagnosis": diagnosis
+            })
+        return pd.DataFrame(results)
+
+    def plot_distribution(self, results):
+
+        benign = results[results["Actual Diagnosis"] == "B"]
+        malignant = results[results["Actual Diagnosis"] == "M"]
+
+        #creating a histogram
+        score_intervals = np.linspace(-1, 1, 21)
+        plt.figure(figsize = (10, 6))
+        plt.hist(benign["Combined Score"], bins=score_intervals, color = "blue", alpha = 0.5, label = "Benign")
+        plt.hist(malignant["Combined Score"], bins = score_intervals, color = "red", alpha = 0.5, label = "Malignant")
+        plt.axvline(x = 0, color = "black", linestyle = "--")
+        plt.xlabel("Combined Classification Score")
+        plt.ylabel("Number of Tumors")
+        plt.title("Distribution of Classification Scores")
+
+        plt.legend()
+        plt.show()
+
+        #creating a scatter plot now
+        plt.figure(figsize = (8,8))
+        plt.scatter(benign["Benign Score"],
+                    benign["Malignant Score"],
+                    color = "blue", alpha = 0.5, label = "Benign")
+
+        plt.scatter(malignant["Benign Score"], malignant["Malignant Score"], color = "red", alpha = 0.5, label = "Malignant")
+
+        max_score = max(results["Benign Score"].max(), results["Malignant Score"].max())
+        boundary = np.linspace(0, max_score, 100)
+
+        plt.plot(boundary, boundary, color = "black", linestyle = "--", label = "Classification Boundary")
+
+        plt.xlabel("Benign Distance Score")
+        plt.ylabel("Malignant Distance Score")
+        plt.title("Benign vs. Malignant Tumor Scores")
+
+        plt.xlim(0, max_score)
+        plt.ylim(0, max_score)
+        plt.gca().set_aspect("equal")
+
+        plt.legend()
+        plt.show()
+
+        #getting the weight distribution
+        categories = list(self.weights.keys())
+        weight_values = list(self.weights.values())
+        plt.figure(figsize=(10,6))
+        plt.barh(categories, weight_values, color = "steelblue")
+
+        plt.xlabel("Assigned Weight")
+        plt.ylabel("Tumor Characteristic")
+        plt.title("User-Defined Tumor Characteristic Weights")
+
+        plt.xlim(0, 1)
+        plt.gca().invert_yaxis()
+
+        plt.tight_layout()
+        plt.show()

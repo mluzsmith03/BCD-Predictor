@@ -1,5 +1,6 @@
 import pytest
 from TumorClassifier import TumorClassifier
+from TumorWeighter import TumorWeighter
 
 class FakeWeighter:
     """
@@ -75,3 +76,11 @@ def test_apply_weights_missing_measurement():
         classifier.apply_weights(
             tumor_data, averages, standarddevs
         )
+
+def test_invalid_weight():
+    weighter = TumorWeighter("wdbc.data")
+
+    with pytest.raises(ValueError):
+        weighter.validate_weight(-0.75)
+    with pytest.raises(ValueError):
+        weighter.validate_weight(1.2)
