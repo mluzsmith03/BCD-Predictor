@@ -1,4 +1,6 @@
-
+"""
+This script is used to test the import_data.py module to make sure it works properly. It generates the data from the wdbc.data file and then import it using the import_data function.
+"""
 from import_data import generate_data, import_data
 
 if __name__ == "__main__":
