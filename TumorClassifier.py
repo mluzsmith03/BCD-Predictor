@@ -8,6 +8,9 @@ class TumorClassifier:
     It also plots the weights.
     """
     def __init__(self, weighter):
+        """
+        Initializes the classifier with tumor weights and statistics.
+        """
         # Store the tumor weighter object
         self.weighter = weighter
 
@@ -24,6 +27,9 @@ class TumorClassifier:
         self.benign_std = stats["benign_standarddev"]
 
     def __str__(self):
+        """
+        Returns the assigned tumor weights as a formatted string.
+        """
         weight_strings = [
             f"{category}: {weight:.1%}"
             for category, weight in self.weights.items()
@@ -32,6 +38,9 @@ class TumorClassifier:
         return "Tumor Classifier Weights:\n" + "\n".join(weight_strings)
 
     def __eq__(self, other):
+        """
+        Compares two classifiers based on their assigned weights.
+        """
         if not isinstance(other, TumorClassifier):
             return NotImplemented
 
@@ -90,6 +99,9 @@ class TumorClassifier:
         return total_score
     
     def classify_tumor(self, tumor_data):
+        """
+        Predicts whether an individual tumor is benign or malignant.
+        """
         benign_score = self.apply_weights(
             tumor_data,
             self.benign_average,
@@ -118,6 +130,9 @@ class TumorClassifier:
         return benign_score, malignant_score, combined_score, diagnosis
 
     def classify_all(self, data):
+        """
+        Classifies all tumors and returns the results in a DataFrame.
+        """
         results = []
 
         for tumor_id, tumor_data in data.items():
@@ -135,7 +150,9 @@ class TumorClassifier:
         return pd.DataFrame(results)
 
     def plot_distribution(self, results):
-
+        """
+        Creates plots to visualize classification scores and weights.
+        """
         benign = results[results["Actual Diagnosis"] == "B"]
         malignant = results[results["Actual Diagnosis"] == "M"]
 
