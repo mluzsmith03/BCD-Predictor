@@ -1,3 +1,7 @@
+# Authors: Sakara Hylton El, Samantha Mieczkowski, and Miranda Smith
+# Date: December 10th, 2026
+# File name: testing_generator.py
+
 """
 This script is used to test the import_data.py module to make sure it works properly. It generates the data from the wdbc.data file and then import it using the import_data function.
 """
