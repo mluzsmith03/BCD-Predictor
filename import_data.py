@@ -1,3 +1,14 @@
+# Authors: Sakara Hylton El, Samantha Mieczkowski, and Miranda Smith
+# Date: December 10th, 2026
+# File name: import_data.py
+
+"""
+This module imports the data from the wdbc.data file and separates it into a dictionary format.
+It includes error handling to ensure that the data is correctly formatted and complete. 
+This module also includes a generator function, generate_data, to read in the data line by line and yield each tumor's information as a dictionary;
+utilizing a list comprehension to obtain the radii of all tumors for further analysis.
+"""
+
 import os
 import math
 #This is an import file, we're essentially just importing and separating the data
@@ -5,12 +16,15 @@ filename = "wdbc.data"
 
 import pandas as pd
 def generate_data(filename):
+    """
+    This method generates the data from the wdbc.data file and yields each tumor's information as a dictionary.
+    """
     # Check if dataset exists
-    if not os.path.isfile(filename):
+    if not os.path.isfile(filename): # This line raises a FileNotFoundError if the dataset file does not exist in the current directory.
         raise FileNotFoundError("Dataset file not found.")
         
     data = {}
-    with open(filename, 'r') as file:
+    with open(filename, 'r') as file: # With open, opens the file and then automaticallyn closes it once all of the data is read in.
         for line in file:
             if not line.strip():
                 continue
@@ -41,18 +55,17 @@ def generate_data(filename):
                 "Fractal Dimension": float(values[11])
             }
             for category, value in tumor_data.items():
-                if category != "Diagnosis":
-                    if not math.isfinite(value):
-                        raise ValueError(f"Invalid measurement for {category}.")
-            yield id, tumor_data
+                if category != "Diagnosis": # This line checks if the category is not "Diagnosis" before checking if the value is finite. 
+                    if not math.isfinite(value): # This line raises a ValueError if the value is not finite (i.e., it is NaN or infinite), ensuring that all values are finite numbers.
+                        raise ValueError(f"Invalid value for {category}: {value}")
 
 def import_data(filename):
     """
-    Imports the data into a dictonary.
+    This method imports the data into a dictionary.
     """
     data = {}
     for id, tumor_data in generate_data(filename):
-        data[id] = tumor_data # using the generator to get the tumor data one at a time
+        data[id] = tumor_data # This line uses the generator to get the tumor data one at a time.
 
     # List comprehension
     radii = [tumor["Radius"] for tumor in data.values()]
