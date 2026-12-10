@@ -1,3 +1,13 @@
+# Authors: Sakara Hylton El, Samantha Mieczkowski, and Miranda Smith
+# Date: December 10th, 2026
+# File name: TumorClassifier.py
+
+"""
+This module classifies tumors as benign or malignant using weighted measurements. 
+It uses tumor characteristics to calculate a classification based on their assigned
+weights.
+"""
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
