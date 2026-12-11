@@ -35,7 +35,6 @@ class TumorClassifier:
         
         self.malignant_std = stats["malignant_standarddev"]
         self.benign_std = stats["benign_standarddev"]
-
     
     def __str__(self):
         """
@@ -47,7 +46,6 @@ class TumorClassifier:
         ]
 
         return "Tumor Classifier Weights:\n" + "\n".join(weight_strings)
-
     
     def __eq__(self, other):
         """
@@ -57,7 +55,6 @@ class TumorClassifier:
             return NotImplemented
 
         return self.weights == other.weights
-
     
     def apply_weights(self, tumor_data, averages, standarddevs):
         """
@@ -109,7 +106,6 @@ class TumorClassifier:
                 total_score += weight * (difference ** 2)
 
         return total_score
-
     
     def classify_tumor(self, tumor_data):
         """
@@ -144,7 +140,6 @@ class TumorClassifier:
                 (benign_score - malignant_score)/(benign_score + malignant_score)
             )
         return benign_score, malignant_score, combined_score, diagnosis
-
     
     def classify_all(self, data):
         """
@@ -167,7 +162,6 @@ class TumorClassifier:
                 "Predicted Diagnosis": diagnosis
             })
         return pd.DataFrame(results)
-
     
     def plot_distribution(self, results):
         """
