@@ -2,8 +2,10 @@
 # Date: December 10th, 2026
 # File name: test_TumorClassifier.py
 """
-This module contains unit tests for the TumorClassifier class. It uses the pytest framework to test the apply_weights method of the TumorClassifier class. 
-These tests check for correct score calculation, missing measurements, and invalid weight values (values below 0.0 or above 1.0).
+This module contains unit tests for the TumorClassifier class. It uses the pytest 
+framework to test the apply_weights method of the TumorClassifier class. These tests 
+check for correct score calculation, missing measurements, and invalid weight values 
+(values below 0.0 or above 1.0).
 """
 import pytest
 from TumorClassifier import TumorClassifier
@@ -11,9 +13,12 @@ from TumorWeighter import TumorWeighter
 
 class FakeWeighter:
     """
-    This method provides test weights and statistics for the tumor classifier.
+    This class provides test weights and statistics for the tumor classifier.
     """
     def get_weights(self):
+        """
+        Returns a dictionary containing equal weights for each of the ten tumor measurements.
+        """
         return {
             "Radius": 0.1,
             "Texture": 0.1,
@@ -29,7 +34,7 @@ class FakeWeighter:
         
     def get_stats(self):
         """
-        This method returns a dictionary containing the average and standard deviation for both malignant and benign tumors.
+        Returns the averages and standard deviations for malignant and benign tumors.
         """
         return {
             "malignant_average": {},
@@ -38,12 +43,12 @@ class FakeWeighter:
             "benign_standarddev": {}
         }
 
+
 def test_apply_weights_known_score():
     """
-    This method tests that the classifier calculates the expected weighted score.
+    This function tests that the classifier calculates the expected weighted score.
     """
-    classifier = TumorClassifier(FakeWeighter()) # This line creates an instance of the TumorClassifier class, with the FakeWeighter class as an argument. 
-    # This allows us to use the provided test weights and statistics for the tumor classifier from The FakeWeighter class.
+    classifier = TumorClassifier(FakeWeighter()) # Creates a TumorClassifier instance using FakeWeighter to provide test weights and statistics
 
     categories = [
         "Radius", "Texture", "Perimeter", "Area", "Smoothness", 
@@ -64,9 +69,10 @@ def test_apply_weights_known_score():
 
     assert score == pytest.approx(0.1) # This line asserts that the calculated score is approximately equal to 0.1 (the expected weighted score based on the provided tumor data and weights).
 
+
 def test_apply_weights_missing_measurement():
     """
-    This method tests that the classifier raises a ValueError when a required tumor measurement is missing.
+    This function tests that the classifier raises a ValueError when a required tumor measurement is missing.
     """
     classifier = TumorClassifier(FakeWeighter())
 
@@ -88,9 +94,10 @@ def test_apply_weights_missing_measurement():
             tumor_data, averages, standarddevs
         ) # This line asserts that a ValueError is raised when the apply_weights method is called with tumor_data that is missing a required measurement (in this case, "Radius").
 
+
 def test_invalid_weight():
     """
-    This method tests that the TumorWeighter raises a ValueError when an invalid weight value is provided.
+    This function tests that the TumorWeighter raises a ValueError when an invalid weight value is provided.
     """
     weighter = TumorWeighter("wdbc.data") 
 
