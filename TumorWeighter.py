@@ -28,7 +28,6 @@ class TumorWeighter:
         
         # Calculate tumor averages and standard deviations
         self.normalize_data()
-        
 
     def validate_weight(self, weight):
         """
@@ -41,7 +40,6 @@ class TumorWeighter:
         # Ensure the weight is within the allowed range
         if weight < 0 or weight > 1:
             raise ValueError("Weight must be between 0 and 1.")
-
     
     def get_weights(self):
         """
@@ -84,7 +82,6 @@ class TumorWeighter:
                 return self.__weights.copy()
 
             print("Please enter your weights again.")
-
     
     def normalize_data(self):
         """
@@ -142,7 +139,6 @@ class TumorWeighter:
             self.__malignant_standarddev,
             self.__benign_standarddev
         )
-
     
     def get_stats(self):
         """
