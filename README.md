@@ -42,7 +42,7 @@ We used Python 3.14
 Install these required libaries:
 python -m pip install pandas numpy matplotlib pytest jupyter ipykernel
 
-Jupyter Notebook Kernal should already have the required libraies installed. If not, register the Python enviornment as a Jupter kernal: python -m ipykernel install --user --name tumor-project --display-name "Python (Tumor Project)"
+Jupyter Notebook Kernal should already have the required libraries installed. If not, register the Python enviornment as a Jupter kernal: python -m ipykernel install --user --name tumor-project --display-name "Python (Tumor Project)"
 ## How to Run the Program
 ### Window Instructions
 - Download the project repository from **GitHub**
