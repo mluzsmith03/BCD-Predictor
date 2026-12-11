@@ -9,6 +9,17 @@ This project addresses the problem of distinguishing between benign and malignan
 - Utilizes a Pandas DataFrame to display the classification results.
 - Plotting the data to visually compare the classification scores and the user-defined weights.
 - Exporting all of the classification results into a CSV file.
+## Data Source
+For this project, we used the Wisconsin Diagnostic Breast Cancer Dataset from the UCI Machine Learning Repository. It contains:
+- 569 sample
+- 30 original numerical features
+- Only used 10 tumor characteristics for this project (obtaining the mean measurements).
+- Diagnosis categories:
+  - B = Benign
+  - M = Malignant
+### Data Source Link:
+UCI Machine Learning Repository – Wisconsin Diagnostic Breast Cancer Dataset
+https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
 ## Project File/Module Structure
 This project is separated into multiple python modules, using a Jupyter Notebook for the main code.
 - **main.ipynb**
@@ -81,17 +92,7 @@ Jupyter Notebook Kernal should already have the required libraries installed. If
 |Built-in Module: os | if not os.path.isfile(filename): raise FileNotFoundError("Dataset file not found.")|
 |Generator Function | The generate_data() function uses the yield command to obtain tumor data one at a time from the dataset|
 |Special FUnction: zip() | for category, value, weight in zip( categories, tumor_values, weight_values):|
-## Data Source
-For this project, we used the Wisconsin Diagnostic Breast Cancer Dataset from the UCI Machine Learning Repository. It contains:
-- 569 sample
-- 30 original numerical features
-- Only used 10 tumor characteristics for this project (obtaining the mean measurements).
-- Diagnosis categories:
-  - B = Benign
-  - M = Malignant
-### Data Source Link:
-UCI Machine Learning Repository – Wisconsin Diagnostic Breast Cancer Dataset
-https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+
 ## Group Contributions
 | Group Member | Email | Main Contributions |
 | --- | --- | --- |
