@@ -11,21 +11,22 @@ This project addresses the problem of distinguishing between benign and malignan
 - Exporting all of the classification results into a CSV file.
 ## Project File/Module Structure
 This project is separated into multiple python modules, using a Jupyter Notebook for the main code.
-- main.ipynb
-  - This file contains the main function for the tumor classification project. It imports the necessary data, initializes the TumorWeighter and TumorClassifier classes, and runs the classification process.
-- TumorClassifier.py
+- **main.ipynb**
+
+  - This file contains the main function for the tumor classification project. It imports the necessary data, initializes the TumorWeighter and TumorClassifier classes, and runs the classification process.*
+- **TumorClassifier.py**
   - This file classifies tumors as benign or malignant using weighted measurements. It uses tumor characteristics to calculate a classification based on their assigned weights.
-- TumorWeighter.py
+- **TumorWeighter.py**
   - This file allows users to assign weights to tumor properties and calculates the averages and standard deviations for benign and malignant tumors.
-- import_data.py
+- **import_data.py**
   - This file imports the data from the wdbc.data file and separates it into a dictionary. It includes error handling to ensure that the data is correctly formatted and complete. It also includes a generator function, generate_data, which reads the data line by line and yield each tumor's information as a dictionary. Additionally, a list comprehension is used to obtain the radii of all tumors for further analysis.
-- testing_generator.py
+- **testing_generator.py**
   - This file tests the import_data.py module to make sure it works properly. It generates the data from the wdbc.data file and then import it using the import_data function.
-- test_TumorClassifier.py
+- **test_TumorClassifier.py**
   - This file contains unit tests for the TumorClassifier class. It uses the pytest framework to test the apply_weights method of the TumorClassifier class. These tests check for correct score calculation, missing measurements, and invalid weight values (values below 0.0 or above 1.0).
-- wdbc.data
+- **wdbc.data**
   - This file includes the WDBC dataset.
-- tumor_results.csv
+- **tumor_results.csv**
   - This file contains the classification results exported by the main program.
 ## Project Dependencies/environments/libraries
 - **Pandas:** used to organize the data.
@@ -57,9 +58,29 @@ Jupyter Notebook Kernal should already have the required libraies installed.
   *Make sure all of the 10 weights add up to 1.0*
 - Next confirm the weights by typing **Y** and press enter when asked to confirm.
 - View and check the results: The calculated tumor scores, classification results and charts will appear in the notebook.
+
   *A new file named tumor_results.csv will be automatically save to your project folder*
 ## Project Requirements
-
+### How the Project Meets Part 1 Requirments
+| Requirement | Implementation | 
+| --- | --- |
+|Classes |TumorWeighter and TumorClassifier |
+|Functions | |
+|Libraries | |
+|Test and Exception Handling | |
+|Data | |
+|Loops and Conditional Statements | |
+|Data Structures | |
+|Special Methods | |
+|Documentation | |
+|__ name __ | |
+### How the Project Meets Part 2 Requirments
+| Requirement | Implementation | 
+| --- | --- |
+| List Comprehension | radii = [tumor["Radius"] for tumor in data.values()]|
+|Built-in Module: os | if not os.path.isfile(filename): raise FileNotFoundError("Dataset file not found.")|
+|Generator Function | The generate_data() function uses the yield command to obtain tumor data one at a time from the dataset|
+|Special FUnction: zip() | for category, value, weight in zip( categories, tumor_values, weight_values):|
 ## Data Source
 For this project, we used the Wisconsin Diagnostic Breast Cancer Dataset from the UCI Machine Learning Repository. It contains:
 - 569 sample
