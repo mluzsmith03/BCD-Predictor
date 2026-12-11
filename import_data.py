@@ -11,7 +11,7 @@ utilizing a list comprehension to obtain the radii of all tumors for further ana
 
 import os
 import math
-#This is an import file, we're essentially just importing and separating the data
+# This is an import file, we're essentially just importing and separating the data
 filename = "wdbc.data"
 
 import pandas as pd
@@ -28,7 +28,7 @@ def generate_data(filename):
         for line in file:
             if not line.strip():
                 continue
-            #the following data contains the mean for each tumor
+            # The following data contains the mean for each tumor
             values = line.strip().split(",")
             if len(values) != 32:
                 raise ValueError("Incorrect number of values in data.")
@@ -39,7 +39,7 @@ def generate_data(filename):
                 raise ValueError("Missing diagnosis."
                                  )
             id = int(values[0])
-            #note that this only returns the mean data
+            # Note that this only returns the mean data
             #all of our calculations will these values only
             tumor_data = {
                 "Diagnosis": values[1],
@@ -59,6 +59,7 @@ def generate_data(filename):
                     if not math.isfinite(value): # This line raises a ValueError if the value is not finite (i.e., it is NaN or infinite), ensuring that all values are finite numbers.
                         raise ValueError(f"Invalid value for {category}: {value}")
 
+
 def import_data(filename):
     """
     This method imports the data into a dictionary.
@@ -71,3 +72,4 @@ def import_data(filename):
     radii = [tumor["Radius"] for tumor in data.values()]
     
     return data
+    
