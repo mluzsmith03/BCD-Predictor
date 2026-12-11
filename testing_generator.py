@@ -19,12 +19,10 @@ if __name__ == "__main__":
 
     print("First tumor:", first_tumor)
 
-
     data = import_data("wdbc.data")
     # Looping through all of the data and printing it out to make sure it was imported correctly.
     for tumor_id, tumor_data in data.items():
         print(f"Tumor ID: {tumor_id}, Data: {tumor_data}")
-
 
     # Check that the data was imported correctly
     if len(data) == 569:
