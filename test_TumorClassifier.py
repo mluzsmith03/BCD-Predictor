@@ -7,6 +7,8 @@ framework to test the apply_weights method of the TumorClassifier class. These t
 check for correct score calculation, missing measurements, and invalid weight values 
 (values below 0.0 or above 1.0).
 """
+
+# Import required modules and classes
 import pytest
 from TumorClassifier import TumorClassifier
 from TumorWeighter import TumorWeighter
@@ -48,40 +50,51 @@ def test_apply_weights_known_score():
     """
     This function tests that the classifier calculates the expected weighted score.
     """
-    classifier = TumorClassifier(FakeWeighter()) # Creates a TumorClassifier instance using FakeWeighter to provide test weights and statistics
+    
+    # Initialize the classifier with the FakeWeighter
+    classifier = TumorClassifier(FakeWeighter())
 
+    # Define the ten tumor measurement categories
     categories = [
         "Radius", "Texture", "Perimeter", "Area", "Smoothness", 
         "Compactness", "Concavity", "Concave Points", "Symmetry", 
         "Fractal Dimension"
     ]
 
-    averages = {category: 0 for category in categories} # This line creates a dictionary, where each category is initialized to 0.
-    standarddevs = {category: 2 for category in categories} # This line creates a dictionary, where each category is initialized to 2.
-    tumor_data = {category: 0 for category in categories} # This line creates a dictionary, where each category is initialized to 0. This represents the actual tumor measurement values.
+    # Creates dictionaries with the test averages, standard deviations, and tumor measurements
+    averages = {category: 0 for category in categories}
+    standarddevs = {category: 2 for category in categories}
+    tumor_data = {category: 0 for category in categories}
 
-    # Radius is 2 standard deviations above the average
+    # Set the radius to two standard deviations above the average
     tumor_data["Radius"] = 2
 
+    # Calculate the weighted score
     score = classifier.apply_weights(
         tumor_data, averages, standarddevs
     ) 
 
-    assert score == pytest.approx(0.1) # This line asserts that the calculated score is approximately equal to 0.1 (the expected weighted score based on the provided tumor data and weights).
+    # Check that the calculated score matches the expected result
+    assert score == pytest.approx(0.1)
 
 
 def test_apply_weights_missing_measurement():
     """
-    This function tests that the classifier raises a ValueError when a required tumor measurement is missing.
+    This function tests that the classifier raises a ValueError when a required tumor 
+    measurement is missing.
     """
+    
+    # Initialize the classifier with the FakeWeighter
     classifier = TumorClassifier(FakeWeighter())
 
+    # Define the ten tumor measurement categories
     categories = [
         "Radius", "Texture", "Perimeter", "Area", "Smoothness", 
         "Compactness", "Concavity", "Concave Points", "Symmetry", 
         "Fractal Dimension"
     ]
 
+    # Creates dictionaries with the test averages, standard deviations, and tumor measurements
     averages = {category: 0 for category in categories}
     standarddevs = {category: 2 for category in categories}
     tumor_data = {category: 0 for category in categories}
@@ -89,19 +102,23 @@ def test_apply_weights_missing_measurement():
     # Remove one required measurement
     del tumor_data["Radius"]
 
+    # Check that a ValueError is raised when a measurement is missing
     with pytest.raises(ValueError):
         classifier.apply_weights(
             tumor_data, averages, standarddevs
-        ) # This line asserts that a ValueError is raised when the apply_weights method is called with tumor_data that is missing a required measurement (in this case, "Radius").
+        )
 
 
 def test_invalid_weight():
     """
     This function tests that the TumorWeighter raises a ValueError when an invalid weight value is provided.
     """
+
+    # Initialize the tumor weighter
     weighter = TumorWeighter("wdbc.data") 
 
+    # Check that weights below 0.0 and above 1.0 raise a ValueError
     with pytest.raises(ValueError):
-        weighter.validate_weight(-0.75) # These lines assert that a ValueError is raised when the validate_weight method is called with an invalid weight value (below 0.0).
+        weighter.validate_weight(-0.75)
     with pytest.raises(ValueError):
-        weighter.validate_weight(1.2) # These lines assert that a ValueError is raised when the validate_weight method is called with an invalid weight value (over 1.0).
+        weighter.validate_weight(1.2)
