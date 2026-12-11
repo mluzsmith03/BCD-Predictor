@@ -1,6 +1,6 @@
 # Project Title: Breast Cancer Diagnosis Predictor 
 ## Project Description
-This project addresses the problem of distinguishing between benign and malignant tumors using the Wisconsin Diagnostic Breast Cancer (WDBC) Dataset from the UCI Machine Learning Repository. The dataset, collected in 1995, contains 569 samples and 30 numeric features, each characterized by measurements, including radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, and fractal dimension. These each were measured in three ways: mean, standard error, and worst value. Our program will be able to use this information to determine whether the tumor is benign or malignant. Intended users include healthcare providers, researchers, and students interested in biomedical data analysis. The goal of this project is to explore how data analysis can help distinguish between benign and malignant tumors and improve the understanding of a correct breast cancer diagnosis.
+This project addresses the problem of distinguishing between benign and malignant tumors using the Wisconsin Diagnostic Breast Cancer (WDBC) Dataset from the UCI Machine Learning Repository. The dataset, collected in 1995, contains 569 samples and 30 numeric features, each characterized by measurements, including radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, and fractal dimension. These each were measured in three ways: mean, standard error, and worst value. Our program will be able to improve the understanding of correct breast cancer diagnosis. Intended users include healthcare providers, researchers, and students interested in biomedical data analysis. The goal of this project is to explore how data analysis can help distinguish between benign and malignant tumors and improve the understanding of a correct breast cancer diagnosis.
 ## Project Functionalites
 - Importing and validating the tumor data from the WDBC dataset.
 - Allows users to input weights to ten tumor characteristics.
@@ -30,11 +30,11 @@ This project is separated into multiple python modules, using a Jupyter Notebook
   - This file contains the classification results exported by the main program.
 ## Project Dependencies/environments/libraries
 - **Pandas:** used to organize the data.
-- **Numpy:** used for the numerical calculations.
+- **NumPy:** used for the numerical calculations.
 - **Matplotlib:** used to visulize the ditribution of tumors from malignant to benign on a scaled based on different weights.
 - **Pytest:** test the accuracy of the weighted score calculations and raise errors to invalid weights.
 - **Built-in os:** to verify the file path location
-- **math:** to validate numerical values and weights
+- **Math:** to validate numerical values and weights
 - **Jupyter Notebook:** to run the main program
 ### Python Version
 We used Python 3.14
@@ -42,7 +42,7 @@ We used Python 3.14
 Install these required libaries:
 python -m pip install pandas numpy matplotlib pytest jupyter ipykernel
 
-Jupyter Notebook Kernal should already have the required libraies installed.
+Jupyter Notebook Kernal should already have the required libraies installed. If not, register the Python enviornment as a Jupter kernal: python -m ipykernel install --user --name tumor-project --display-name "Python (Tumor Project)"
 ## How to Run the Program
 ### Window Instructions
 - Download the project repository from **GitHub**
@@ -64,16 +64,16 @@ Jupyter Notebook Kernal should already have the required libraies installed.
 ### How the Project Meets Part 1 Requirments
 | Requirement | Implementation | 
 | --- | --- |
-|Classes |TumorWeighter and TumorClassifier |
-|Functions | |
-|Libraries | |
-|Test and Exception Handling | |
-|Data | |
-|Loops and Conditional Statements | |
-|Data Structures | |
-|Special Methods | |
-|Documentation | |
-|__ name __ | |
+|Classes |TumorWeighter and TumorClassifier. These two classes are connected through composition. The TumorWeighter class allows users to select tumor characteristics and adjust their weights (i.e. how important a user deems the attribute) in the analysis. The TumorClassifier class will use those weighted characteristics to calculate a numerical score for each tumor.|
+|Functions |generate_data(), import_data, normalize_data, apply_weights(), classify_tumor(), and classify_all() |
+|Libraries |Pandas, NumPy, and Matplotlib to organize the data, perform numerical processing, and plot the results.|
+|Test and Exception Handling |Used the built-in module os to handle missing files. Utilized Pytest to handle invalid data, invalid weights, missing measurements, and invalid standard deviations.|
+|Data |Read in the data from the WDBC dataset from the wdbc.data file and exported the classification results to a CSV file called tumor_results.csv.|
+|Loops and Conditional Statements |Used for and while loops as well as if, elif, and else statements.|
+|Data Structures |Utilzing dictions, list, strings, integers, floats, and tuples.|
+|Special Methods | Used the __ str__() method can be used to display results in a readable format. The __ eq__() method can compare two classifier objects based on their selected weights.|
+|Documentation |We added docstrings, headers, and comments to the modules, classes, and functions.|
+|__ name __ |the if __ name__ statement will be used to prevent the unnecessary execution of code when modules are imported into Jupyter Notebook.|
 ### How the Project Meets Part 2 Requirments
 | Requirement | Implementation | 
 | --- | --- |
