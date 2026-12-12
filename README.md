@@ -11,7 +11,7 @@ This project addresses the problem of distinguishing between benign and malignan
 - Exporting all of the classification results into a CSV file.
 ## Data Source
 For this project, we used the Wisconsin Diagnostic Breast Cancer Dataset from the UCI Machine Learning Repository. It contains:
-- 569 sample
+- 569 samples
 - 30 original numerical features
 - Only used 10 tumor characteristics for this project (obtaining the mean measurements).
 - Diagnosis categories:
