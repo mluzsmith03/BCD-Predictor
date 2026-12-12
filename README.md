@@ -102,3 +102,5 @@ Jupyter Notebook Kernal should already have the required libraries installed. If
 ### Shared Contributions:
 All group members contributed in reviewing, editing, debugging, and refining the project files to improve the program's functionality, organization, and development.
 ## Project Video
+
+https://www.youtube.com/watch?v=OWNTZPUMaFE
