@@ -84,7 +84,7 @@ Jupyter Notebook Kernal should already have the required libraries installed. If
 |Data Structures |Utilzing dictions, list, strings, integers, floats, and tuples.|
 |Special Methods | Used the __ str__() method can be used to display results in a readable format. The __ eq__() method can compare two classifier objects based on their selected weights.|
 |Documentation |We added docstrings, headers, and comments to the modules, classes, and functions.|
-|__ name __ |the if __ name__ statement will be used to prevent the unnecessary execution of code when modules are imported into Jupyter Notebook.|
+|__ name __ |The if __ name__ statement will be used to prevent the unnecessary execution of code when modules are imported into Jupyter Notebook.|
 ### How the Project Meets Part 2 Requirments
 | Requirement | Implementation | 
 | --- | --- |
