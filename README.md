@@ -21,7 +21,7 @@ For this project, we used the Wisconsin Diagnostic Breast Cancer Dataset from th
 UCI Machine Learning Repository – Wisconsin Diagnostic Breast Cancer Dataset
 https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
 ## Project File/Module Structure
-This project is separated into multiple python modules, using a Jupyter Notebook for the main code.
+This project is separated into multiple Python modules, using a Jupyter Notebook for the main code.
 - **main.ipynb**
   
   - This file contains the main function for the tumor classification project. It imports the necessary data, initializes the TumorWeighter and TumorClassifier classes, and runs the classification process.*
